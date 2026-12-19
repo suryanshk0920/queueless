@@ -116,6 +116,128 @@ describe('POST /api/queue/join', () => {
 
         expect(response.statusCode).toBe(400);
     });
+
+    test('should reject joining when existingTokenId is a waiting token today', async () => {
+        const existing = await Token.create({
+            service: service._id,
+            tokenNumber: 1,
+            queueDate: getToday(),
+            status: 'waiting'
+        });
+
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: service._id, existingTokenId: existing._id });
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.success).toBe(false);
+        expect(response.body.message).toBe('You already have a token in the queue');
+        expect(await Token.countDocuments()).toBe(1);
+        expect(await Counter.countDocuments()).toBe(0);
+    });
+
+    test('should reject joining when existingTokenId is a called token today', async () => {
+        const existing = await Token.create({
+            service: service._id,
+            tokenNumber: 1,
+            queueDate: getToday(),
+            status: 'called'
+        });
+
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: service._id, existingTokenId: existing._id });
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe('You already have a token in the queue');
+    });
+
+    test('should reject joining a different service while existingTokenId is active', async () => {
+        const otherService = await Service.create({
+            name: 'Library Helpdesk',
+            description: 'Library assistance'
+        });
+        const existing = await Token.create({
+            service: service._id,
+            tokenNumber: 1,
+            queueDate: getToday(),
+            status: 'waiting'
+        });
+
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: otherService._id, existingTokenId: existing._id });
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe('You already have a token in the queue');
+    });
+
+    test('should allow joining when existingTokenId is completed', async () => {
+        const existing = await Token.create({
+            service: service._id,
+            tokenNumber: 1,
+            queueDate: getToday(),
+            status: 'completed'
+        });
+
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: service._id, existingTokenId: existing._id });
+
+        expect(response.statusCode).toBe(201);
+    });
+
+    test('should allow joining when existingTokenId is cancelled', async () => {
+        const existing = await Token.create({
+            service: service._id,
+            tokenNumber: 1,
+            queueDate: getToday(),
+            status: 'cancelled'
+        });
+
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: service._id, existingTokenId: existing._id });
+
+        expect(response.statusCode).toBe(201);
+    });
+
+    test('should allow joining when existingTokenId is from yesterday', async () => {
+        const yesterday = getToday();
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        const existing = await Token.create({
+            service: service._id,
+            tokenNumber: 1,
+            queueDate: yesterday,
+            status: 'waiting'
+        });
+
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: service._id, existingTokenId: existing._id });
+
+        expect(response.statusCode).toBe(201);
+    });
+
+    test('should ignore an invalid existingTokenId', async () => {
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({ serviceId: service._id, existingTokenId: 'not-a-valid-id' });
+
+        expect(response.statusCode).toBe(201);
+    });
+
+    test('should ignore a non-existent existingTokenId', async () => {
+        const response = await request(app)
+            .post('/api/queue/join')
+            .send({
+                serviceId: service._id,
+                existingTokenId: new mongoose.Types.ObjectId()
+            });
+
+        expect(response.statusCode).toBe(201);
+    });
 });
 
 describe('GET /api/queue/:serviceId', () => {

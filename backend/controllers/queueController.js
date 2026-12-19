@@ -8,7 +8,7 @@ const Counter = require('../models/Counter');
 const joinQueue = async (req, res) => {
     try {
         // Step 1: Get service ID from request body
-        const { serviceId } = req.body;
+        const { serviceId, existingTokenId } = req.body;
 
         // Step 2: Validate service ID
         if (!mongoose.Types.ObjectId.isValid(serviceId)) {
@@ -39,6 +39,21 @@ const joinQueue = async (req, res) => {
         // Step 5: Get today's date at midnight
         const queueDate = new Date();
         queueDate.setHours(0, 0, 0, 0);
+
+        if (existingTokenId && mongoose.Types.ObjectId.isValid(existingTokenId)) {
+            const existingToken = await Token.findById(existingTokenId);
+
+            if (
+                existingToken &&
+                existingToken.queueDate.getTime() === queueDate.getTime() &&
+                ['waiting', 'called'].includes(existingToken.status)
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'You already have a token in the queue'
+                });
+            }
+        }
 
         // Step 6: Atomically increment the counter
         const counter = await Counter.findOneAndUpdate(

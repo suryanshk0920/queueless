@@ -12,7 +12,10 @@ function ServiceCard({ id, name, description, waitingCount }) {
         setError('');
 
         try {
-            const response = await api.post('/queue/join', { serviceId: id });
+            const response = await api.post('/queue/join', {
+                serviceId: id,
+                existingTokenId: localStorage.getItem('tokenId') || undefined
+            });
             const tokenId = response.data.data._id;
 
             localStorage.setItem('tokenId', tokenId);
