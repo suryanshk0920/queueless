@@ -1,0 +1,400 @@
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --border: #e5e7eb;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--primary);
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+}
+
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-user {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.page-title {
+    margin: 24px 0 4px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    margin: 0 0 24px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.card h3 {
+    margin: 0 0 4px;
+}
+
+.card-description {
+    margin: 0 0 16px;
+    color: var(--muted);
+}
+
+.service-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.service-link:hover {
+    border-color: var(--primary);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #f3f4f6;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.btn-success {
+    background: var(--success);
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 0.95rem;
+}
+
+.message-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.message-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+/* ---------- Status badges ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-waiting {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-called {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ---------- Customer token page ---------- */
+
+.token-card {
+    max-width: 420px;
+    margin: 32px auto;
+    text-align: center;
+}
+
+.token-number {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 8px 0;
+}
+
+.ahead {
+    font-size: 1.1rem;
+    margin: 16px 0;
+}
+
+.called-banner {
+    background: var(--success);
+    color: #fff;
+    padding: 16px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 16px 0;
+}
+
+/* ---------- Admin ---------- */
+
+.serving {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.serving-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+.token-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.token-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.token-list li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- Forms ---------- */
+
+.form-card {
+    max-width: 380px;
+    margin: 48px auto;
+}
+
+.form-card h2 {
+    margin-top: 0;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.field input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+    .token-number {
+        font-size: 3rem;
+    }
+
+    .serving-number {
+        font-size: 2.75rem;
+    }
+}
+.create-card {
+    max-width: 480px;
+    margin-top: 32px;
+}
+
+.waiting-count {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+}
+
+.token-service {
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.field-hint {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+}
+
+.form-links {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
